@@ -5,7 +5,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.zenologia</groupId>
   <artifactId>JoinRestrictor</artifactId>
-  <version>1.0</version>
+  <version>1.1</version>
   <name>JoinRestrictor</name>
   <description>Restricts server join access to users with a specific permission.</description>
   <properties>
