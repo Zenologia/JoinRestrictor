@@ -1,8 +1,10 @@
 name: JoinRestrictor
 main: com.zenologia.joinrestrictor.JoinRestrictor
-version: 1.0
+version: 1.1
 api-version: 1.17
 author: Zenologia
+depend:
+  - LuckPerms
 commands:
   joinrestrictor:
     description: Reload the JoinRestrictor config.
