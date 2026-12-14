@@ -38,6 +38,9 @@ public class JoinRestrictor extends JavaPlugin implements Listener, TabExecutor 
 
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onLogin(PlayerLoginEvent event) {
+        if (event.getResult() != PlayerLoginEvent.Result.ALLOWED) {
+            return;
+        }
         if (settings == null) {
             event.disallow(PlayerLoginEvent.Result.KICK_OTHER, ChatColor.RED + "Joins are temporarily disabled.");
             return;
