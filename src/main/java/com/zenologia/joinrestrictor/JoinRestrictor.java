@@ -17,11 +17,14 @@ import java.io.File;
 import java.io.IOException;
 import java.util.Collections;
 import java.util.List;
+import java.util.Set;
+import java.util.WeakHashMap;
 
 public class JoinRestrictor extends JavaPlugin implements Listener, TabExecutor {
 
     private record Settings(String kickMessage, boolean logDeniedJoins, String requiredPermission) {}
 
+    private final Set<PlayerLoginEvent> loggedDenials = Collections.newSetFromMap(new WeakHashMap<>());
     private Settings settings;
 
     @Override
@@ -47,7 +50,7 @@ public class JoinRestrictor extends JavaPlugin implements Listener, TabExecutor 
         }
         if (!event.getPlayer().hasPermission(settings.requiredPermission())) {
             event.disallow(PlayerLoginEvent.Result.KICK_OTHER, settings.kickMessage());
-            if (settings.logDeniedJoins()) {
+            if (settings.logDeniedJoins() && loggedDenials.add(event)) {
                 getLogger().info("Blocked join attempt by " + event.getPlayer().getName() + " [" + event.getAddress().getHostAddress() + "]");
             }
         }
