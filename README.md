@@ -64,7 +64,7 @@ Set permission to something only admins have during maintenance.
 ## Troubleshooting
 - If all players are kicked → Ensure the required join permission is granted.  
 - If color codes show as `&c` → Use `&` formatting, it is supported.  
-- If reload doesn't work → Ensure you have `joinrestrictor.reload` permission.
+- If Paper reports an unknown command for `/joinrestrictor reload` → Check `joinrestrictor.reload`. Paper can hide the command from players without that permission.
 
 ---
 
