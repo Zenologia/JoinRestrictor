@@ -92,9 +92,15 @@ public class JoinRestrictor extends JavaPlugin implements Listener, TabExecutor 
             return false;
         }
 
+        String logging = String.valueOf(config.get("log-denied-joins", true)).strip();
+        if (!logging.equalsIgnoreCase("true") && !logging.equalsIgnoreCase("false")) {
+            getLogger().severe("Set log-denied-joins to true or false in config.yml.");
+            return false;
+        }
+
         String message = config.getString("kick-message", "&cYou are not allowed to join this server.");
         settings = new Settings(ChatColor.translateAlternateColorCodes('&', message),
-                config.getBoolean("log-denied-joins", true), permission.strip());
+                Boolean.parseBoolean(logging), permission.strip());
         return true;
     }
 }
