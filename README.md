@@ -30,7 +30,7 @@ required-permission: "essentials.joinfullserver"
 ---
 ### Notes
 - Color codes supported (`&c`, `&l`, etc)
-- Change `required-permission` to whatever node matches your permission structure
+- Set `required-permission` to a permission node. Leading and trailing spaces are ignored. A missing or blank node will prevent the config from loading.
 ---
 ## Commands
 | Command | Description | Permission |

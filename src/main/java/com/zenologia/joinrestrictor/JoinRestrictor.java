@@ -87,10 +87,14 @@ public class JoinRestrictor extends JavaPlugin implements Listener, TabExecutor 
             return false;
         }
 
+        if (!(config.get("required-permission") instanceof String permission) || permission.isBlank()) {
+            getLogger().severe("Set required-permission to a non-empty permission node in config.yml.");
+            return false;
+        }
+
         String message = config.getString("kick-message", "&cYou are not allowed to join this server.");
         settings = new Settings(ChatColor.translateAlternateColorCodes('&', message),
-                config.getBoolean("log-denied-joins", true),
-                config.getString("required-permission", "essentials.joinfullserver"));
+                config.getBoolean("log-denied-joins", true), permission.strip());
         return true;
     }
 }
