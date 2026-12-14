@@ -1,7 +1,9 @@
 # 🌐 JoinRestrictor
 
 Restrict who can join your Minecraft server by requiring a specific permission.  
-Great for **permission‑whitelisting**, **staff-only test servers**, or **overflow/full‑server routing** with permission‑based exceptions.
+Great for **permission‑whitelisting**, **staff-only test servers**, or **maintenance mode**.
+
+Players still need to pass the server's own checks, including its whitelist and player limit. Use a separate plugin or proxy for reserved slots or overflow routing.
 
 ---
 ## Features
