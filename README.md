@@ -8,7 +8,7 @@ Great for **permission‑whitelisting**, **staff-only test servers**, or **overf
 - 🔒 Permission‑gated joins — only players with the configured permission may join.  
 - 🧰 Fully configurable kick message, permission node, and logging.  
 - 🔁 Hot reload via `/joinrestrictor reload`.  
-- 🧪 Lightweight & zero‑DB — no stored data, only event handling.
+- 🧪 No player database required.
 ---
 ## Requirements
 - Paper (1.17+)  
@@ -30,6 +30,7 @@ required-permission: "essentials.joinfullserver"
 ---
 ### Notes
 - Color codes supported (`&c`, `&l`, etc)
+- By default, JoinRestrictor logs the player's name and IP address when it denies a join. Set `log-denied-joins: false` to turn this off. Paper may still log the connection.
 - Set `required-permission` to a permission node. Leading and trailing spaces are ignored. A missing or blank node will prevent the config from loading.
 ---
 ## Commands
