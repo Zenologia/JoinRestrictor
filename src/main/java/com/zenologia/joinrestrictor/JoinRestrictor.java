@@ -98,7 +98,7 @@ public class JoinRestrictor extends JavaPlugin implements Listener, TabExecutor 
             return false;
         }
 
-        String message = config.getString("kick-message", "&cYou are not allowed to join this server.");
+        String message = config.getString("kick-message", "&cYou do not have permission to join this server.");
         settings = new Settings(ChatColor.translateAlternateColorCodes('&', message),
                 Boolean.parseBoolean(logging), permission.strip());
         return true;
