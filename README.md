@@ -13,7 +13,7 @@ Great for **permission‑whitelisting**, **staff-only test servers**, or **overf
 ## Requirements
 - Paper (1.17+)  
 - Java 16+  
-- LuckPerms (or any permissions plugin)
+- Grant the join permission through Bukkit or a permissions plugin such as LuckPerms. JoinRestrictor checks it at `HIGHEST` priority in `PlayerLoginEvent`, so the grant needs to be available by then.
 ---
 ## Installation
 1. Place the plugin jar in the `plugins` folder.  

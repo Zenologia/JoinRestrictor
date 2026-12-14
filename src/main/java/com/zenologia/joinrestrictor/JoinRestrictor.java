@@ -8,6 +8,7 @@ import org.bukkit.command.TabExecutor;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerLoginEvent;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -35,7 +36,7 @@ public class JoinRestrictor extends JavaPlugin implements Listener, TabExecutor 
         getLogger().info("JoinRestrictor enabled.");
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.HIGHEST)
     public void onLogin(PlayerLoginEvent event) {
         if (settings == null) {
             event.disallow(PlayerLoginEvent.Result.KICK_OTHER, ChatColor.RED + "Joins are temporarily disabled.");
