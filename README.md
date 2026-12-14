@@ -37,6 +37,8 @@ required-permission: "essentials.joinfullserver"
 |--------|-------------|------------|
 | `/joinrestrictor reload` | Reload the plugin config | `joinrestrictor.reload` |
 
+If a reload fails, the previous settings stay in effect. If the server starts with an invalid config, nobody can join. Fix `config.yml`, then run `joinrestrictor reload` from the console.
+
 ---
 
 ## Permissions
